@@ -1,0 +1,86 @@
+[package]
+name = "basalt"
+version = "1.1.0"
+edition = "2024"
+description = "Basalt - a headless Minecraft Java Edition client for macros, scripts, automation and botting"
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "basalt"
+path = "src/main.rs"
+
+[dependencies]
+# Minecraft 1.21.11 protocol, physics, inventory and pathfinding.
+azalea = { git = "https://github.com/azalea-rs/azalea", rev = "41a9ae6aaff77646c08c64ac1334a8cc6081c24f", default-features = false, features = [
+    "serde",
+    "packet-event",
+    "online-mode",
+] }
+azalea-chat = { git = "https://github.com/azalea-rs/azalea", rev = "41a9ae6aaff77646c08c64ac1334a8cc6081c24f" }
+azalea-inventory = { git = "https://github.com/azalea-rs/azalea", rev = "41a9ae6aaff77646c08c64ac1334a8cc6081c24f" }
+# Same version azalea uses, so `UserKey` / `reqwest::Proxy` types line up.
+socks5-impl = { version = "0.8.1", default-features = false, features = ["client"] }
+reqwest = { version = "0.13.2", default-features = false, features = ["json", "rustls", "form", "socks", "system-proxy"] }
+
+tokio = { version = "1", features = ["full"] }
+eframe = { version = "0.33", default-features = false, features = ["default_fonts", "glow", "wayland", "x11"] }
+egui_extras = { version = "0.33", default-features = false }
+rhai = "1.27"
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+regex = "1"
+parking_lot = "0.12"
+anyhow = "1"
+thiserror = "2"
+directories = "6"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+open = "5"
+base64 = "0.22"
+rand = "0.9"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+futures = "0.3"
+# 3D view: reading Minecraft's client jar, math and vertex buffers
+zip = { version = "2", default-features = false, features = ["deflate"] }
+sha1_smol = "1"
+glam = "0.30"
+bytemuck = { version = "1", features = ["derive"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_System_Console",
+    "Win32_Security_Cryptography",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[dev-dependencies]
+# lets the tests list Rhai's built-in functions
+rhai = { version = "1.27", features = ["metadata"] }
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "unwind"
+
+# Azalea is very slow in debug mode, so optimize dependencies even in dev builds.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+# Tolerant number parsing in NBT registry data (see vendor/simdnbt/simdnbt/src/traits.rs).
+[patch."https://github.com/azalea-rs/simdnbt"]
+simdnbt = { path = "vendor/simdnbt/simdnbt" }
+simdnbt-derive = { path = "vendor/simdnbt/simdnbt-derive" }

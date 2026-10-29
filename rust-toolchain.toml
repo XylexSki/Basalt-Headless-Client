@@ -1,0 +1,6 @@
+[toolchain]
+# Azalea (the Minecraft protocol library for 1.21.11) uses a few nightly features.
+# This nightly matches the last commit on Azalea's 1.21.11 branch.
+channel = "nightly-2026-03-22"
+targets = ["x86_64-pc-windows-gnu"]
+profile = "minimal"
