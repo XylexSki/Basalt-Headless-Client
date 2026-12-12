@@ -1,0 +1,29 @@
+#define RT_MANIFEST 24
+1 ICON "basalt.ico"
+1 RT_MANIFEST "basalt.manifest"
+
+1 VERSIONINFO
+FILEVERSION 1,3,0,0
+PRODUCTVERSION 1,3,0,0
+FILEOS 0x40004
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "Basalt"
+      VALUE "FileDescription", "Basalt - headless Minecraft Java client"
+      VALUE "FileVersion", "1.3.0"
+      VALUE "InternalName", "basalt"
+      VALUE "LegalCopyright", "MIT License"
+      VALUE "OriginalFilename", "basalt.exe"
+      VALUE "ProductName", "Basalt"
+      VALUE "ProductVersion", "1.3.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END
