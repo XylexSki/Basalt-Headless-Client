@@ -1,0 +1,11 @@
+[workspace]
+members = ["simdnbt", "simdnbt-derive"]
+resolver = "2"
+
+[profile.release]
+lto = true
+debug = false
+
+[profile.bench]
+lto = true
+debug = true
